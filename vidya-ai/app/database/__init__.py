@@ -1,1 +1,1 @@
-# Database Module — SQLite: users, students, attendance, support requests
+# Vidya AI Application Package
