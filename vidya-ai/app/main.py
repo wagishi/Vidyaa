@@ -1,18 +1,18 @@
-"""
-Vidya AI — Main Application Entry Point
-"""
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from dotenv import load_dotenv
 
-load_dotenv()
+from app.api.attendance import router as attendance_router
+
+from app.api.students import router as students_router
+
+
 
 app = FastAPI(
     title="Vidya AI",
-    description="AI-powered school assistant with voice and avatar capabilities",
-    version="0.1.0",
+    description="Human-Like AI School Assistant",
+    version="1.0.0"
 )
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,10 +22,21 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+app.include_router(students_router)
+app.include_router(attendance_router)
+
+
 @app.get("/")
-async def root():
-    return {"message": "Vidya AI is running"}
+def root():
+    return {
+        "message": "Vidya AI is running!",
+        "status": "online"
+    }
+
 
 @app.get("/health")
-async def health():
-    return {"status": "healthy"}
+def health():
+    return {
+        "status": "healthy"
+    }
