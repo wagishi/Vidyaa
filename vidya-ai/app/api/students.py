@@ -1,52 +1,39 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.auth.authorization import get_current_user, verify_student_access
 from app.database.database import get_db
-from app.database.models import Student
+from app.database.models import Student, User
+from app.schemas.student import StudentResponse
 
 
 router = APIRouter(
     prefix="/api/students",
-    tags=["Students"]
+    tags=["Students"],
 )
 
 
-@router.get("/")
+@router.get("/", response_model=list[StudentResponse])
 def get_students(
-    db: Session = Depends(get_db)
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
-    students = db.query(Student).all()
-
-    return [
-        {
-            "id": student.id,
-            "name": student.name,
-            "class_name": student.class_name
-        }
-        for student in students
-    ]
+    role = current_user.role.lower()
+    if role in {"teacher", "principal"}:
+        return db.query(Student).all()
+    if role == "parent":
+        return db.query(Student).filter(Student.parent_id == current_user.id).all()
+    return db.query(Student).filter(Student.user_id == current_user.id).all()
 
 
-@router.get("/{student_id}")
+@router.get("/{student_id}", response_model=StudentResponse)
 def get_student(
     student_id: int,
-    db: Session = Depends(get_db)
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
-
-    student = (
-        db.query(Student)
-        .filter(Student.id == student_id)
-        .first()
+    return verify_student_access(
+        current_user=current_user,
+        student_id=student_id,
+        db=db,
     )
-
-    if not student:
-        raise HTTPException(
-            status_code=404,
-            detail="Student not found"
-        )
-
-    return {
-        "id": student.id,
-        "name": student.name,
-        "class_name": student.class_name
-    }

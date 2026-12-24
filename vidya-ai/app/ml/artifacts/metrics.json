@@ -1,0 +1,174 @@
+{
+  "is_synthetic_demo_model": true,
+  "warning": "Trained on synthetic/demo attendance sequences with no real historical outcomes. Do not claim real-world predictive accuracy.",
+  "target_definition": {
+    "High": "future_attendance_pct < 75.0",
+    "Medium": "75.0 <= future_attendance_pct < 85.0",
+    "Low": "future_attendance_pct >= 85.0"
+  },
+  "dataset": {
+    "total_students": 1200,
+    "train_size": 900,
+    "test_size": 300,
+    "class_distribution": {
+      "Low": 456,
+      "Medium": 279,
+      "High": 465
+    },
+    "feature_names": [
+      "attendance_percentage",
+      "total_classes",
+      "classes_attended",
+      "classes_missed",
+      "recent_attendance_percentage",
+      "recent_trend",
+      "consecutive_absences",
+      "max_consecutive_absences"
+    ],
+    "random_seed": 42
+  },
+  "selected_model": "logistic_regression",
+  "models": {
+    "baseline_dummy_most_frequent": {
+      "precision_macro": 0.1289,
+      "recall_macro": 0.3333,
+      "f1_macro": 0.1859,
+      "per_class": {
+        "Low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 114
+        },
+        "Medium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 70
+        },
+        "High": {
+          "precision": 0.3867,
+          "recall": 1.0,
+          "f1_score": 0.5577,
+          "support": 116
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          114
+        ],
+        [
+          0,
+          0,
+          70
+        ],
+        [
+          0,
+          0,
+          116
+        ]
+      ],
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "logistic_regression": {
+      "precision_macro": 0.5591,
+      "recall_macro": 0.5574,
+      "f1_macro": 0.5541,
+      "per_class": {
+        "Low": {
+          "precision": 0.6232,
+          "recall": 0.7544,
+          "f1_score": 0.6825,
+          "support": 114
+        },
+        "Medium": {
+          "precision": 0.4,
+          "recall": 0.3143,
+          "f1_score": 0.352,
+          "support": 70
+        },
+        "High": {
+          "precision": 0.6542,
+          "recall": 0.6034,
+          "f1_score": 0.6278,
+          "support": 116
+        }
+      },
+      "confusion_matrix": [
+        [
+          86,
+          13,
+          15
+        ],
+        [
+          26,
+          22,
+          22
+        ],
+        [
+          26,
+          20,
+          70
+        ]
+      ],
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "random_forest": {
+      "precision_macro": 0.556,
+      "recall_macro": 0.5448,
+      "f1_macro": 0.5457,
+      "per_class": {
+        "Low": {
+          "precision": 0.7071,
+          "recall": 0.614,
+          "f1_score": 0.6573,
+          "support": 114
+        },
+        "Medium": {
+          "precision": 0.3229,
+          "recall": 0.4429,
+          "f1_score": 0.3735,
+          "support": 70
+        },
+        "High": {
+          "precision": 0.6381,
+          "recall": 0.5776,
+          "f1_score": 0.6063,
+          "support": 116
+        }
+      },
+      "confusion_matrix": [
+        [
+          70,
+          28,
+          16
+        ],
+        [
+          17,
+          31,
+          22
+        ],
+        [
+          12,
+          37,
+          67
+        ]
+      ],
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    }
+  }
+}
