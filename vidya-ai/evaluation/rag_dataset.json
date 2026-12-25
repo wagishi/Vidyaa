@@ -1,0 +1,118 @@
+
+{
+  "dataset_name": "Vidyaa RAG Evaluation Benchmark",
+  "version": "1.0",
+  "description": "Synthetic school-policy benchmark for evaluating retrieval quality. Not real institutional policy.",
+  "corpus": [
+    {
+      "id": "attendance_policy",
+      "filename": "attendance_policy.txt",
+      "page_number": 1,
+      "text": "Students must maintain at least 75 percent attendance to be eligible for final examinations. Attendance is calculated from the total number of classes attended divided by total classes conducted."
+    },
+    {
+      "id": "leave_policy",
+      "filename": "leave_policy.txt",
+      "page_number": 1,
+      "text": "Students requesting leave must submit an application to their class teacher. Medical leave applications should include a valid medical certificate. Approval is subject to school administration."
+    },
+    {
+      "id": "examination_policy",
+      "filename": "examination_policy.txt",
+      "page_number": 1,
+      "text": "Students must carry their school identity card to every examination. Electronic devices including mobile phones are not permitted inside the examination hall."
+    },
+    {
+      "id": "library_policy",
+      "filename": "library_policy.txt",
+      "page_number": 1,
+      "text": "The school library opens at 8 AM and closes at 4 PM on working days. Students may borrow up to three books at a time. Books must be returned within 14 days."
+    },
+    {
+      "id": "scholarship_policy",
+      "filename": "scholarship_policy.txt",
+      "page_number": 1,
+      "text": "Scholarship applications must include academic records, proof of family income, and a completed application form. Scholarship decisions are made by the school scholarship committee."
+    },
+    {
+      "id": "fee_policy",
+      "filename": "fee_policy.txt",
+      "page_number": 1,
+      "text": "School fees must be paid before the tenth day of each month. Late payments may attract a penalty according to the fee schedule approved by the administration."
+    },
+    {
+      "id": "transport_policy",
+      "filename": "transport_policy.txt",
+      "page_number": 1,
+      "text": "Students using school transport must carry their transport identity pass. Requests to change bus routes must be submitted to the transport coordinator."
+    },
+    {
+      "id": "computer_lab_policy",
+      "filename": "computer_lab_policy.txt",
+      "page_number": 1,
+      "text": "Students may use the computer laboratory only under teacher supervision. Food and drinks are not allowed. Students must report damaged equipment to the laboratory assistant."
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q01",
+      "question": "What attendance percentage is required for final exams?",
+      "relevant_document_ids": ["attendance_policy"]
+    },
+    {
+      "id": "Q02",
+      "question": "How is a student's attendance percentage calculated?",
+      "relevant_document_ids": ["attendance_policy"]
+    },
+    {
+      "id": "Q03",
+      "question": "What documents are needed for medical leave?",
+      "relevant_document_ids": ["leave_policy"]
+    },
+    {
+      "id": "Q04",
+      "question": "Who approves student leave applications?",
+      "relevant_document_ids": ["leave_policy"]
+    },
+    {
+      "id": "Q05",
+      "question": "Can students bring mobile phones into the examination hall?",
+      "relevant_document_ids": ["examination_policy"]
+    },
+    {
+      "id": "Q06",
+      "question": "What identification must students bring to exams?",
+      "relevant_document_ids": ["examination_policy"]
+    },
+    {
+      "id": "Q07",
+      "question": "How many books can I borrow from the library?",
+      "relevant_document_ids": ["library_policy"]
+    },
+    {
+      "id": "Q08",
+      "question": "When must borrowed library books be returned?",
+      "relevant_document_ids": ["library_policy"]
+    },
+    {
+      "id": "Q09",
+      "question": "What information is required for scholarship applications?",
+      "relevant_document_ids": ["scholarship_policy"]
+    },
+    {
+      "id": "Q10",
+      "question": "When are monthly school fees due?",
+      "relevant_document_ids": ["fee_policy"]
+    },
+    {
+      "id": "Q11",
+      "question": "How can a student request a different school bus route?",
+      "relevant_document_ids": ["transport_policy"]
+    },
+    {
+      "id": "Q12",
+      "question": "What are the rules for using the computer laboratory?",
+      "relevant_document_ids": ["computer_lab_policy"]
+    }
+  ]
+}

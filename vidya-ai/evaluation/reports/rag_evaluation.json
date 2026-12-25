@@ -1,0 +1,202 @@
+{
+  "benchmark": "Vidyaa RAG Evaluation Benchmark",
+  "dataset_version": "1.0",
+  "evaluated_at": "2026-12-25T08:03:09.580723+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "embedding_model": "gemini-embedding-001",
+  "corpus_size": 8,
+  "query_count": 12,
+  "metrics": {
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mean_reciprocal_rank": 1.0
+  },
+  "results": [
+    {
+      "query_id": "Q01",
+      "question": "What attendance percentage is required for final exams?",
+      "relevant_document_ids": [
+        "attendance_policy"
+      ],
+      "retrieved_ids": [
+        "attendance_policy",
+        "examination_policy",
+        "leave_policy",
+        "fee_policy",
+        "transport_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q02",
+      "question": "How is a student's attendance percentage calculated?",
+      "relevant_document_ids": [
+        "attendance_policy"
+      ],
+      "retrieved_ids": [
+        "attendance_policy",
+        "leave_policy",
+        "fee_policy",
+        "scholarship_policy",
+        "examination_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q03",
+      "question": "What documents are needed for medical leave?",
+      "relevant_document_ids": [
+        "leave_policy"
+      ],
+      "retrieved_ids": [
+        "leave_policy",
+        "scholarship_policy",
+        "transport_policy",
+        "attendance_policy",
+        "examination_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q04",
+      "question": "Who approves student leave applications?",
+      "relevant_document_ids": [
+        "leave_policy"
+      ],
+      "retrieved_ids": [
+        "leave_policy",
+        "scholarship_policy",
+        "transport_policy",
+        "fee_policy",
+        "attendance_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q05",
+      "question": "Can students bring mobile phones into the examination hall?",
+      "relevant_document_ids": [
+        "examination_policy"
+      ],
+      "retrieved_ids": [
+        "examination_policy",
+        "computer_lab_policy",
+        "leave_policy",
+        "attendance_policy",
+        "transport_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q06",
+      "question": "What identification must students bring to exams?",
+      "relevant_document_ids": [
+        "examination_policy"
+      ],
+      "retrieved_ids": [
+        "examination_policy",
+        "transport_policy",
+        "attendance_policy",
+        "leave_policy",
+        "computer_lab_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q07",
+      "question": "How many books can I borrow from the library?",
+      "relevant_document_ids": [
+        "library_policy"
+      ],
+      "retrieved_ids": [
+        "library_policy",
+        "computer_lab_policy",
+        "fee_policy",
+        "leave_policy",
+        "transport_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q08",
+      "question": "When must borrowed library books be returned?",
+      "relevant_document_ids": [
+        "library_policy"
+      ],
+      "retrieved_ids": [
+        "library_policy",
+        "fee_policy",
+        "computer_lab_policy",
+        "leave_policy",
+        "transport_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q09",
+      "question": "What information is required for scholarship applications?",
+      "relevant_document_ids": [
+        "scholarship_policy"
+      ],
+      "retrieved_ids": [
+        "scholarship_policy",
+        "leave_policy",
+        "transport_policy",
+        "examination_policy",
+        "fee_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q10",
+      "question": "When are monthly school fees due?",
+      "relevant_document_ids": [
+        "fee_policy"
+      ],
+      "retrieved_ids": [
+        "fee_policy",
+        "scholarship_policy",
+        "transport_policy",
+        "leave_policy",
+        "library_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q11",
+      "question": "How can a student request a different school bus route?",
+      "relevant_document_ids": [
+        "transport_policy"
+      ],
+      "retrieved_ids": [
+        "transport_policy",
+        "leave_policy",
+        "scholarship_policy",
+        "library_policy",
+        "examination_policy"
+      ],
+      "hit_at_5": true
+    },
+    {
+      "query_id": "Q12",
+      "question": "What are the rules for using the computer laboratory?",
+      "relevant_document_ids": [
+        "computer_lab_policy"
+      ],
+      "retrieved_ids": [
+        "computer_lab_policy",
+        "library_policy",
+        "examination_policy",
+        "leave_policy",
+        "transport_policy"
+      ],
+      "hit_at_5": true
+    }
+  ],
+  "limitations": [
+    "Synthetic benchmark documents, not real institutional policies.",
+    "Retrieval metrics do not measure answer correctness or faithfulness.",
+    "Results depend on the configured embedding model."
+  ]
+}

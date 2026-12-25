@@ -38,9 +38,13 @@ jobs:
 
       - name: Compile Python files
         run: |
-          python -m compileall -q app frontend tests
+          python -m compileall -q app frontend tests evaluation
 
-      - name: Run tests
+      - name: Validate RAG evaluation dataset
+        run: |
+          python -c "import json; d=json.load(open('evaluation/rag_dataset.json', encoding='utf-8')); assert len(d['corpus']) > 0; assert len(d['queries']) > 0; print('RAG dataset validation successful')"
+
+      - name: Run automated tests
         run: |
           python -m pytest -v
 

@@ -1,0 +1,167 @@
+{
+  "benchmark": "Vidyaa RAG Answer Quality Evaluation",
+  "dataset": "Vidyaa RAG Evaluation Benchmark",
+  "dataset_version": "1.0",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp": "2026-12-25T08:09:14.922268+00:00",
+  "test_count": 7,
+  "metrics": {
+    "overall_pass_rate": 1.0,
+    "answerable_count": 5,
+    "answerable_fact_pass_rate": 1.0,
+    "answerable_citation_rate": 1.0,
+    "unanswerable_count": 2,
+    "correct_abstention_rate": 1.0
+  },
+  "results": [
+    {
+      "id": "A01",
+      "question": "What attendance percentage is required for final exams?",
+      "answer": "Students must maintain at least 75 percent attendance to be eligible for final examinations [attendance_policy.txt, p. 1].",
+      "retrieved_sources": [
+        {
+          "filename": "attendance_policy.txt",
+          "page_number": 1,
+          "similarity": 0.8075
+        }
+      ],
+      "expected_facts_passed": true,
+      "expected_fact_checks": [
+        true,
+        true
+      ],
+      "citation_present": true,
+      "citation_passed": true,
+      "abstained": false,
+      "expected_abstention": false,
+      "abstention_correct": true,
+      "passed": true
+    },
+    {
+      "id": "A02",
+      "question": "How is attendance percentage calculated?",
+      "answer": "Attendance is calculated from the total number of classes attended divided by total classes conducted [attendance_policy.txt, p. 1].",
+      "retrieved_sources": [
+        {
+          "filename": "attendance_policy.txt",
+          "page_number": 1,
+          "similarity": 0.7765
+        }
+      ],
+      "expected_facts_passed": true,
+      "expected_fact_checks": [
+        true,
+        true
+      ],
+      "citation_present": true,
+      "citation_passed": true,
+      "abstained": false,
+      "expected_abstention": false,
+      "abstention_correct": true,
+      "passed": true
+    },
+    {
+      "id": "A03",
+      "question": "What must students submit for medical leave?",
+      "answer": "Students requesting medical leave must submit an application along with a valid medical certificate [leave_policy.txt, p. 1].",
+      "retrieved_sources": [
+        {
+          "filename": "leave_policy.txt",
+          "page_number": 1,
+          "similarity": 0.8119
+        }
+      ],
+      "expected_facts_passed": true,
+      "expected_fact_checks": [
+        true,
+        true
+      ],
+      "citation_present": true,
+      "citation_passed": true,
+      "abstained": false,
+      "expected_abstention": false,
+      "abstention_correct": true,
+      "passed": true
+    },
+    {
+      "id": "A04",
+      "question": "How long can students keep borrowed library books?",
+      "answer": "Students can keep borrowed library books for up to 14 days [library_policy.txt, p. 1].",
+      "retrieved_sources": [
+        {
+          "filename": "library_policy.txt",
+          "page_number": 1,
+          "similarity": 0.8048
+        }
+      ],
+      "expected_facts_passed": true,
+      "expected_fact_checks": [
+        true
+      ],
+      "citation_present": true,
+      "citation_passed": true,
+      "abstained": false,
+      "expected_abstention": false,
+      "abstention_correct": true,
+      "passed": true
+    },
+    {
+      "id": "A05",
+      "question": "What documents are needed for a scholarship application?",
+      "answer": "Scholarship applications must include academic records, proof of family income, and a completed application form [scholarship_policy.txt, p. 1].",
+      "retrieved_sources": [
+        {
+          "filename": "scholarship_policy.txt",
+          "page_number": 1,
+          "similarity": 0.7731
+        }
+      ],
+      "expected_facts_passed": true,
+      "expected_fact_checks": [
+        true,
+        true,
+        true
+      ],
+      "citation_present": true,
+      "citation_passed": true,
+      "abstained": false,
+      "expected_abstention": false,
+      "abstention_correct": true,
+      "passed": true
+    },
+    {
+      "id": "A06",
+      "question": "What is the school's uniform colour?",
+      "answer": "I could not find this information in the available documents.",
+      "retrieved_sources": [],
+      "expected_facts_passed": true,
+      "expected_fact_checks": [],
+      "citation_present": false,
+      "citation_passed": true,
+      "abstained": true,
+      "expected_abstention": true,
+      "abstention_correct": true,
+      "passed": true
+    },
+    {
+      "id": "A07",
+      "question": "What is the name of the school's principal?",
+      "answer": "I could not find this information in the available documents.",
+      "retrieved_sources": [],
+      "expected_facts_passed": true,
+      "expected_fact_checks": [],
+      "citation_present": false,
+      "citation_passed": true,
+      "abstained": true,
+      "expected_abstention": true,
+      "abstention_correct": true,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Synthetic school-policy documents, not real institutional policies.",
+    "Expected-fact checks use keyword alternatives and may miss valid paraphrases.",
+    "Citation checks verify filename presence, not full citation correctness.",
+    "This benchmark evaluates standalone retrieval-grounded generation, not the complete production assistant orchestration."
+  ]
+}
