@@ -81,6 +81,7 @@ Vidya AI uses **Argon2id** password hashing (`argon2-cffi`) and signed **JWT** B
 | `MAX_UPLOAD_SIZE_MB` | Max upload size for PDF/DOCX/TXT | `10` |
 | `RAG_TOP_K` | Maximum document chunks returned per search | `4` |
 | `RAG_MIN_SIMILARITY` | Minimum cosine similarity threshold | `0.25` |
+| `VIDYAA_API_URL` | Backend URL used by the Streamlit frontend (`docker-compose.yml` overrides to `http://backend:8000`) | `http://127.0.0.1:8000` |
 
 ### Roles & Access Scope
 
@@ -165,7 +166,7 @@ python -m app.ml.train
 > - Generation (`gemini-3.5-flash-lite`) via `GeminiProvider.generate`: **Passed** (`OK`)
 > - Embeddings (`gemini-embedding-001`) via `GeminiProvider.embed_texts`: **Passed** (`3072`-dim vectors)
 > - End-to-end FAISS RAG retrieval with live embeddings: **Passed** (top hit `policy.txt`, page 1, cosine similarity `0.8764`)
-> - Automated test suite (`pytest -v`, mocking only external Gemini calls): **32 passed, 1 warning in 4.77s**
+> - Automated test suite (`pytest -v`, mocking only external Gemini calls): **59 passed, 1 warning in 12.36s**
 
 ### Architecture
 
@@ -239,60 +240,58 @@ curl -X POST http://127.0.0.1:8000/api/documents/upload `
 
 - JWT is kept in Streamlit's in-memory `st.session_state`, so a full browser tab reload clears the session and asks the user to sign in again.
 - Manual visual browser testing across desktop/mobile viewports with both backend and frontend running is recommended before deployment.
-- CI/CD and deployment manifests are deferred to Stage 5B.
 
+## Docker & Deployment
+
+Deployment files live inside `vidya-ai/`:
+- `Dockerfile.backend` — FastAPI + Uvicorn container (non-root `vidya` user, `/health` healthcheck, initializes SQLite tables and trains the demo ML model on first boot if absent)
+- `Dockerfile.frontend` — Streamlit UI container (non-root `vidya` user, `/_stcore/health` healthcheck)
+- `docker-entrypoint-backend.sh` — Startup script (never auto-seeds demo accounts in production)
+- `docker-compose.yml` — Runs both services with persistent named volumes (`vidya_data` for SQLite, uploads, and FAISS index; `vidya_ml_artifacts` for trained `.joblib` + `metrics.json`) and binds ports to `127.0.0.1` only
+- `.dockerignore` — Excludes `.env`, `.venv`, databases, uploads, vector stores, logs, tests, and pre-built model binaries
+
+```powershell
+cd C:\Users\wash1\OneDrive\Desktop\Vidyaa\vidya-ai
+
+# 1. Create .env from template and set JWT_SECRET_KEY + GEMINI_API_KEY
+Copy-Item .env.example .env
+
+# 2. Build and start both containers
+docker compose up --build -d
+
+# 3. (Optional, local demo only) Seed demo user accounts & attendance records
+docker compose exec backend python -m app.database.seed
+
+# 4. Check container health and stop when done
+docker compose ps
+docker compose down
+```
+
+### Production Limitations
+
+- **SQLite concurrency:** SQLite works well for single-instance demos and small deployments, not high-concurrency horizontal scaling (swap to PostgreSQL behind a managed service for multi-worker cloud production).
+- **Synthetic/demo ML model:** The attendance risk predictor is trained on synthetic sequences and must not be represented as real-world validated accuracy.
+- **No TLS termination / reverse proxy included:** Put Caddy, Nginx, or a cloud load balancer in front of both services for HTTPS in public deployments, and update `CORS_ALLOWED_ORIGINS` accordingly.
+- **Docker CLI note:** Docker is not installed in the current authoring environment, so the Dockerfiles and `docker-compose.yml` were validated statically rather than built at runtime.
 
 ## Running Tests
 
-Activate the Python virtual environment:
+From `vidya-ai/` using `vidya-ai/.venv`:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m compileall -q app frontend tests evaluation
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Run the complete test suite:
-
-```powershell
-python -m pytest -v
-```
-
-Check Python compilation:
-
-```powershell
-python -m compileall -q app frontend tests
-```
-
-Check installed dependencies:
-
-```powershell
-python -m pip check
-```
+Latest verified result: **`59 passed, 1 warning in 12.36s`**.
 
 ## Continuous Integration
 
-Vidyaa uses GitHub Actions for automated checks.
-
-The CI workflow is located at:
-
-`.github/workflows/ci.yml`
-
-It runs on pushes and pull requests targeting `main`.
-
-The workflow:
-- Sets up Python 3.12.
-- Installs backend dependencies.
-- Checks Python compilation.
-- Runs automated tests.
-- Verifies backend imports.
-
-The automated test suite should not require a real Gemini API key. External Gemini API calls should be mocked in tests.
+GitHub Actions (`.github/workflows/ci.yml`) runs on pushes and pull requests targeting `main`. It installs `vidya-ai/requirements.txt`, compiles Python modules (`app`, `frontend`, `tests`, `evaluation`), validates `evaluation/rag_dataset.json`, runs `python -m pytest -v`, and verifies `from app.main import app` without requiring a live Gemini API key.
 
 ## Environment Configuration
 
-Create your local `.env` file using `.env.example` and configure the required environment variables.
-
-Never commit `.env` or expose API keys in source code.
-
+Copy `vidya-ai/.env.example` to `vidya-ai/.env` and fill in your local values. Never commit `.env` or expose API keys or JWT secrets in source code.
 
 ## Tech Stack
 

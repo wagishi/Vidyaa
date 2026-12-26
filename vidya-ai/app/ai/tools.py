@@ -133,6 +133,8 @@ def _parse_student_id(args: dict[str, Any]) -> int:
     raw = args.get("student_id")
     if isinstance(raw, bool) or raw is None:
         raise ValueError("student_id must be an integer.")
+    if isinstance(raw, float) and not raw.is_integer():
+        raise ValueError("student_id must be an integer.")
     try:
         student_id = int(raw)
     except (TypeError, ValueError) as exc:
@@ -149,10 +151,15 @@ def execute_tool(
     db: Session,
     provider: LLMProvider,
     vector_store: FaissVectorStore,
+    commit: bool = True,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """
     Execute a single allowlisted server-side tool using the authenticated user's
     identity and permissions.
+
+    When `commit=False`, database writes are flushed (so generated IDs are
+    available) without committing, allowing the caller to commit or roll back
+    atomically at the end of a multi-round turn.
 
     Returns (tool_result_dict, retrieved_chunks_for_citations).
     """
@@ -241,8 +248,10 @@ def execute_tool(
             )
 
         if tool_name == "create_support_request":
-            target = str(args.get("target", "")).strip()
-            message = str(args.get("message", "")).strip()
+            raw_target = args.get("target")
+            raw_message = args.get("message")
+            target = raw_target.strip() if isinstance(raw_target, str) else ""
+            message = raw_message.strip() if isinstance(raw_message, str) else ""
             if not target or not message:
                 return {"error": "Both target and message are required."}, []
             if len(target) > 50 or len(message) > 500:
@@ -255,7 +264,10 @@ def execute_tool(
                 status="submitted",
             )
             db.add(req)
-            db.commit()
+            if commit:
+                db.commit()
+            else:
+                db.flush()
             db.refresh(req)
             return (
                 {

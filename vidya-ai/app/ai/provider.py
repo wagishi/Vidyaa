@@ -61,7 +61,7 @@ def _classify_provider_exception(exc: Exception) -> ProviderError:
             status_code=503,
         )
     return ProviderError(
-        f"The AI service returned an error: {message}",
+        "The AI service encountered an unexpected error. Please try again later.",
         status_code=502,
     )
 
@@ -194,21 +194,25 @@ class GeminiProvider:
                 parts = getattr(raw_content, "parts", None) or []
                 for part in parts:
                     fc = getattr(part, "function_call", None)
-                    if fc is not None:
+                    if fc is not None and getattr(fc, "name", None):
+                        fc_args = fc.args if isinstance(getattr(fc, "args", None), dict) else {}
                         tool_calls.append(
                             ToolCall(
                                 name=str(fc.name),
-                                args=dict(fc.args) if fc.args else {},
+                                args=dict(fc_args),
                             )
                         )
                     part_text = getattr(part, "text", None)
-                    if part_text:
+                    if isinstance(part_text, str) and part_text:
                         text_parts.append(part_text)
 
             text = "\n".join(text_parts).strip()
             if not text and not tool_calls:
-                fallback_text = getattr(response, "text", None)
-                text = (fallback_text or "").strip()
+                try:
+                    fallback_text = getattr(response, "text", None)
+                except Exception:
+                    fallback_text = None
+                text = fallback_text.strip() if isinstance(fallback_text, str) else ""
 
             return LLMResult(
                 text=text,

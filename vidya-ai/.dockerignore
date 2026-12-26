@@ -1,0 +1,44 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables & secrets (NEVER bake into images)
+.env
+.env.*
+!.env.example
+
+# Local databases, uploads, and vector stores (mounted via Docker volumes)
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/uploads/
+data/vector_store/
+*.faiss
+
+# Generated ML binary artifacts (trained at startup into a persistent volume)
+*.joblib
+*.pkl
+app/ml/artifacts/*.joblib
+app/ml/artifacts/*.pkl
+
+# Tests, docs, logs, and dev files
+tests/
+evaluation/
+demo/
+docs/
+*.log
+evaluation_error.txt
+.git/
+.vscode/
+.DS_Store
+Thumbs.db
